@@ -1,0 +1,83 @@
+#include <iostream>
+#include <vector>
+#include <iomanip> // Used for setprecision (formatting decimals)
+
+using namespace std;
+
+// Structure to keep course data organized together
+struct Course {
+    int id;
+    double grade;
+    double credits;
+};
+
+int main() {
+    int numCourses;
+    double totalCredits = 0.0;
+    double totalGradePoints = 0.0;
+    vector<Course> courses; // List to store our course data
+
+    cout << "--- CGPA Calculator ---" << endl;
+    
+    // 1. Take input for the number of courses (with basic validation)
+    cout << "Enter the number of courses taken: ";
+    while (!(cin >> numCourses) || numCourses <= 0) {
+        cout << "Invalid input. Please enter a positive integer: ";
+        cin.clear(); // Clear error flags
+        cin.ignore(10000, '\n'); // Discard bad input
+    }
+
+    // 2. Loop through each course to get input
+    for (int i = 0; i < numCourses; ++i) {
+        double grade, credits;
+        cout << "\nCourse " << (i + 1) << ":" << endl;
+
+        // Input Grade
+        cout << "  Enter Grade (Grade Point): ";
+        while (!(cin >> grade) || grade < 0) {
+            cout << "  Invalid grade. Please enter a positive number: ";
+            cin.clear();
+            cin.ignore(10000, '\n');
+        }
+
+        // Input Credit Hours
+        cout << "  Enter Credit Hours: ";
+        while (!(cin >> credits) || credits <= 0) {
+            cout << "  Invalid credits. Please enter a positive number: ";
+            cin.clear();
+            cin.ignore(10000, '\n');
+        }
+
+        // 3. Calculate totals immediately
+        totalGradePoints += (grade * credits);
+        totalCredits += credits;
+        
+        // Store details to display later
+        courses.push_back({i + 1, grade, credits});
+    }
+
+    // 4. Compute CGPA
+    double cgpa = 0.0;
+    if (totalCredits > 0) {
+        cgpa = totalGradePoints / totalCredits;
+    }
+
+    // 5. Display individual course grades and the final CGPA
+    cout << "\n==============================" << endl;
+    cout << "       COURSE REPORT       " << endl;
+    cout << "==============================" << endl;
+
+    // Set output format to fixed point with 2 decimal places
+    cout << fixed << setprecision(2);
+
+    for (const auto& course : courses) {
+        cout << "Course " << course.id << " Grade: " << course.grade << endl;
+    }
+
+    cout << "------------------------------" << endl;
+    cout << "Total Credits: " << totalCredits << endl;
+    cout << "Final CGPA:    " << cgpa << endl;
+    cout << "==============================" << endl;
+
+    return 0;
+}
